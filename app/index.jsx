@@ -1,6 +1,4 @@
-import { StyleSheet, View, Text, Image } from "react-native";
-import { Link } from "expo-router";
-import Photo from "../assets/icon.png";
+import { StyleSheet, View, Text } from "react-native";
 import { colors } from "../theme/colors";
 
 export default function Home() {
@@ -29,6 +27,122 @@ export default function Home() {
             <Text style={styles.tabText}>Зроблені</Text>
           </View>
         </View>
+
+        <View style={styles.tasks}>
+          <View style={styles.task}>
+            <View
+              style={[
+                styles.taskStatusLine,
+                { backgroundColor: colors.inWorkStatusColor },
+              ]}
+            />
+
+            <View style={{ flexDirection: "column" }}>
+              <Text style={styles.taskTitle}>Винести сміття</Text>
+              <View
+                style={[
+                  styles.taskStatusTextContainer,
+                  { backgroundColor: colors.inWorkStatusColorBgText },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.taskStatusText,
+                    { color: colors.inWorkStatusColor },
+                  ]}
+                >
+                  В процесі
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.task}>
+            <View
+              style={[
+                styles.taskStatusLine,
+                { backgroundColor: colors.notStartedStatusColor },
+              ]}
+            />
+
+            <View style={{ flexDirection: "column" }}>
+              <Text style={styles.taskTitle}>Купити продукти</Text>
+              <View
+                style={[
+                  styles.taskStatusTextContainer,
+                  { backgroundColor: colors.notStartedStatusColorBgText },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.taskStatusText,
+                    { color: colors.notStartedStatusColor },
+                  ]}
+                >
+                  Чекає виконання
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.task}>
+            <View
+              style={[
+                styles.taskStatusLine,
+                { backgroundColor: colors.completedStatusColor },
+              ]}
+            />
+
+            <View style={{ flexDirection: "column" }}>
+              <Text style={[styles.taskTitle, styles._completedText]}>
+                Прибрати кімнату
+              </Text>
+              <View
+                style={[
+                  styles.taskStatusTextContainer,
+                  { backgroundColor: colors.completedStatusColorBgText },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.taskStatusText,
+                    { color: colors.completedStatusColor },
+                  ]}
+                >
+                  Виконано
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.task}>
+            <View
+              style={[
+                styles.taskStatusLine,
+                { backgroundColor: colors.notStartedStatusColor },
+              ]}
+            />
+
+            <View style={{ flexDirection: "column" }}>
+              <Text style={styles.taskTitle}>Полити квіти</Text>
+              <View
+                style={[
+                  styles.taskStatusTextContainer,
+                  { backgroundColor: colors.notStartedStatusColorBgText },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.taskStatusText,
+                    { color: colors.notStartedStatusColor },
+                  ]}
+                >
+                  Чекає виконання
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -39,6 +153,10 @@ const styles = StyleSheet.create({
     color: colors.secondaryText,
   },
   _mutedText: {
+    color: colors.textMuted,
+  },
+  _completedText: {
+    textDecorationLine: "line-through",
     color: colors.textMuted,
   },
 
@@ -57,6 +175,7 @@ const styles = StyleSheet.create({
   titlePage: {
     fontSize: 24,
     paddingBottom: 10,
+    fontWeight: "bold",
   },
 
   elseData: {
@@ -91,5 +210,47 @@ const styles = StyleSheet.create({
   },
   activeTabText: {
     color: colors.secondaryText,
+  },
+
+  // tasks
+  tasks: {
+    margin: 15,
+    gap: 10,
+  },
+
+  task: {
+    borderWidth: 1,
+    borderColor: colors.taskBorder,
+    borderRadius: 8,
+    overflow: "hidden",
+    height: 100,
+
+    flexDirection: "row",
+  },
+  taskStatusLine: {
+    width: 10,
+    height: "100%",
+    borderRadius: 10,
+    marginRight: 16,
+  },
+  taskTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginTop: 10,
+
+    maxWidth: 300,
+  },
+
+  taskStatusTextContainer: {
+    alignSelf: "flex-start",
+    borderRadius: 100,
+
+    marginTop: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  taskStatusText: {
+    textAlign: "center",
+    textAlignVertical: "center",
   },
 });

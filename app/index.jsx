@@ -1,7 +1,45 @@
 import { StyleSheet, View, Text } from "react-native";
+import { Link } from "expo-router";
 import { colors } from "../theme/colors";
 
 export default function Home() {
+  const data = [
+    {
+      status: "inWork",
+      title: "Винести сміття",
+    },
+    {
+      status: "notStarted",
+      title: "Купити продукти",
+    },
+    {
+      status: "complited",
+      title: "Прибрати кімнату",
+    },
+    {
+      status: "notStarted",
+      title: "Полити квіти",
+    },
+  ];
+
+  const STATUS_CONFIG = {
+    inWork: {
+      label: "В процесі",
+      color: colors.inWorkStatusColor,
+      bgColor: colors.inWorkStatusColorBgText,
+    },
+    notStarted: {
+      label: "Не розпочато",
+      color: colors.notStartedStatusColor,
+      bgColor: colors.notStartedStatusColorBgText,
+    },
+    complited: {
+      label: "Виконано",
+      color: colors.completedStatusColor,
+      bgColor: colors.completedStatusColorBgText,
+    },
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -29,119 +67,50 @@ export default function Home() {
         </View>
 
         <View style={styles.tasks}>
-          <View style={styles.task}>
-            <View
-              style={[
-                styles.taskStatusLine,
-                { backgroundColor: colors.inWorkStatusColor },
-              ]}
-            />
+          {data.map((task, index) => {
+            const statusInfo =
+              STATUS_CONFIG[task.status] ?? STATUS_CONFIG.notStarted;
+            const isCompleted = task.status === "complited";
 
-            <View style={{ flexDirection: "column" }}>
-              <Text style={styles.taskTitle}>Винести сміття</Text>
-              <View
-                style={[
-                  styles.taskStatusTextContainer,
-                  { backgroundColor: colors.inWorkStatusColorBgText },
-                ]}
-              >
-                <Text
+            return (
+              <View key={task.id ?? index} style={styles.task}>
+                <View
                   style={[
-                    styles.taskStatusText,
-                    { color: colors.inWorkStatusColor },
+                    styles.taskStatusLine,
+                    { backgroundColor: statusInfo.color },
                   ]}
-                >
-                  В процесі
-                </Text>
+                />
+
+                <View style={{ flexDirection: "column" }}>
+                  <Link
+                    href="/detail"
+                    style={[
+                      styles.taskTitle,
+                      isCompleted && styles._completedText,
+                    ]}
+                  >
+                    {task.title}
+                  </Link>
+
+                  <View
+                    style={[
+                      styles.taskStatusTextContainer,
+                      { backgroundColor: statusInfo.bgColor },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.taskStatusText,
+                        { color: statusInfo.color },
+                      ]}
+                    >
+                      {statusInfo.label}
+                    </Text>
+                  </View>
+                </View>
               </View>
-            </View>
-          </View>
-
-          <View style={styles.task}>
-            <View
-              style={[
-                styles.taskStatusLine,
-                { backgroundColor: colors.notStartedStatusColor },
-              ]}
-            />
-
-            <View style={{ flexDirection: "column" }}>
-              <Text style={styles.taskTitle}>Купити продукти</Text>
-              <View
-                style={[
-                  styles.taskStatusTextContainer,
-                  { backgroundColor: colors.notStartedStatusColorBgText },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.taskStatusText,
-                    { color: colors.notStartedStatusColor },
-                  ]}
-                >
-                  Чекає виконання
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.task}>
-            <View
-              style={[
-                styles.taskStatusLine,
-                { backgroundColor: colors.completedStatusColor },
-              ]}
-            />
-
-            <View style={{ flexDirection: "column" }}>
-              <Text style={[styles.taskTitle, styles._completedText]}>
-                Прибрати кімнату
-              </Text>
-              <View
-                style={[
-                  styles.taskStatusTextContainer,
-                  { backgroundColor: colors.completedStatusColorBgText },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.taskStatusText,
-                    { color: colors.completedStatusColor },
-                  ]}
-                >
-                  Виконано
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.task}>
-            <View
-              style={[
-                styles.taskStatusLine,
-                { backgroundColor: colors.notStartedStatusColor },
-              ]}
-            />
-
-            <View style={{ flexDirection: "column" }}>
-              <Text style={styles.taskTitle}>Полити квіти</Text>
-              <View
-                style={[
-                  styles.taskStatusTextContainer,
-                  { backgroundColor: colors.notStartedStatusColorBgText },
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.taskStatusText,
-                    { color: colors.notStartedStatusColor },
-                  ]}
-                >
-                  Чекає виконання
-                </Text>
-              </View>
-            </View>
-          </View>
+            );
+          })}
         </View>
       </View>
     </View>

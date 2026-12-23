@@ -1,6 +1,6 @@
 import { StyleSheet, View, Text } from "react-native";
 import { Link } from "expo-router";
-import { colors } from "../theme/colors";
+import { colors } from "../../../theme/colors";
 
 export default function Home() {
   const data = [

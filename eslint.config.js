@@ -12,6 +12,10 @@ module.exports = defineConfig([
     files: ["**/*.{js,jsx,ts,tsx}"],
     settings: {
       "import/resolver": {
+        alias: {
+          map: [["@", "./"]],
+          extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
+        },
         typescript: {
           project: ["./tsconfig.json"],
         },

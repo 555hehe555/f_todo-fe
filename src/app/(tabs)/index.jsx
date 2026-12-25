@@ -1,58 +1,47 @@
 import { StyleSheet, View, Text } from "react-native";
 import { Link } from "expo-router";
 import { colors } from "@/theme/colors";
+import {
+  TASK_STATUSES,
+  STATUS_IN_PROGRESS,
+  STATUS_NOT_STARTED,
+  STATUS_COMPLETED,
+} from "@/constants/taskStatuses";
 
 export default function Home() {
-  const data = [
+  const tasks = [
     {
-      status: "inWork",
+      id: "1",
+      status: STATUS_IN_PROGRESS,
       title: "Винести сміття",
     },
     {
-      status: "notStarted",
+      id: "2",
+      status: STATUS_NOT_STARTED,
       title: "Купити продукти",
     },
     {
-      status: "complited",
+      id: "3",
+      status: STATUS_COMPLETED,
       title: "Прибрати кімнату",
     },
     {
-      status: "notStarted",
+      id: "4",
+      status: STATUS_NOT_STARTED,
       title: "Полити квіти",
     },
   ];
 
-  const STATUS_CONFIG = {
-    inWork: {
-      label: "В процесі",
-      color: colors.inWorkStatusColor,
-      bgColor: colors.inWorkStatusColorBgText,
-      bgTaskColor: colors.inWorkTaskBgColor,
-    },
-    notStarted: {
-      label: "Не розпочато",
-      color: colors.notStartedStatusColor,
-      bgColor: colors.notStartedStatusColorBgText,
-      bgTaskColor: colors.notStartedTaskBgColor,
-    },
-    complited: {
-      label: "Виконано",
-      color: colors.completedStatusColor,
-      bgColor: colors.completedStatusColorBgText,
-      bgTaskColor: colors.completedTaskBgColor,
-    },
-  };
-
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <Text style={[styles.titlePage, styles._whiteText]}>
+        <Text style={[styles.pageTitle, styles.textWhite]}>
           Родина коваленків
         </Text>
 
-        <View style={styles.elseData}>
-          <Text style={styles._whiteText}>4 учасники</Text>
-          <Text style={styles._whiteText}>8 задач</Text>
+        <View style={styles.stats}>
+          <Text style={styles.textWhite}>4 учасники</Text>
+          <Text style={styles.textWhite}>8 задач</Text>
         </View>
       </View>
 
@@ -69,59 +58,39 @@ export default function Home() {
           </View>
         </View>
 
-        <View style={styles.tasks}>
-          {data.map((task, index) => {
+        <View style={styles.tasksList}>
+          {tasks.map((task) => {
+            /** @type {any} */
+            const statuses = TASK_STATUSES;
             const statusInfo =
-              STATUS_CONFIG[task.status] ?? STATUS_CONFIG.notStarted;
-            const isCompleted = task.status === "complited";
+              statuses[task.status] ?? TASK_STATUSES[STATUS_NOT_STARTED];
+            const isCompleted = task.status === STATUS_COMPLETED;
 
             return (
-              <View
-                key={task.id ?? index}
-                style={[
-                  styles.task,
-                  { backgroundColor: statusInfo.bgTaskColor },
-                ]}
-              >
+              <View key={task.id} style={styles.taskCard}>
                 <View
-                  style={[
-                    styles.taskStatusLine,
-                    { backgroundColor: statusInfo.color },
-                  ]}
+                  style={[styles.statusLine, { backgroundColor: statusInfo.color }]}
                 />
 
                 <View style={{ flexDirection: "column" }}>
                   <Link
                     href={{
-                      pathname: "/tasks/detail",
+                      pathname: "/tasks/[id]",
                       params: {
-                        id: task.id ?? index,
+                        id: task.id,
                         title: task.title,
                         status: task.status,
-
-                        STATUS_CONFIG: JSON.stringify(STATUS_CONFIG),
                       },
                     }}
-                    style={[
-                      styles.taskTitle,
-                      isCompleted && styles._completedText,
-                    ]}
+                    style={[styles.taskTitle, isCompleted && styles.completedText]}
                   >
                     {task.title}
                   </Link>
 
                   <View
-                    style={[
-                      styles.taskStatusTextContainer,
-                      { backgroundColor: statusInfo.bgColor },
-                    ]}
+                    style={[styles.statusBadge, { backgroundColor: statusInfo.bgColor }]}
                   >
-                    <Text
-                      style={[
-                        styles.taskStatusText,
-                        { color: statusInfo.color },
-                      ]}
-                    >
+                    <Text style={[styles.statusText, { color: statusInfo.color }]}>
                       {statusInfo.label}
                     </Text>
                   </View>
@@ -136,13 +105,17 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  _whiteText: {
+  textWhite: {
     color: colors.secondaryText,
   },
-  _mutedText: {
+  textMuted: {
     color: colors.textMuted,
   },
-  _completedText: {
+
+  main: {
+    flex: 1,
+  },
+  completedText: {
     textDecorationLine: "line-through",
     color: colors.textMuted,
   },
@@ -153,20 +126,17 @@ const styles = StyleSheet.create({
   },
 
   // ========= Header ========
-
   header: {
     width: "100%",
     padding: 15,
-
     backgroundColor: colors.primaryColor,
   },
-  titlePage: {
+  pageTitle: {
     fontSize: 24,
     paddingBottom: 10,
     fontWeight: "bold",
   },
-
-  elseData: {
+  stats: {
     flexDirection: "row",
     color: "white",
     gap: 8,
@@ -174,24 +144,20 @@ const styles = StyleSheet.create({
 
   // ====== Main ======
   // tabs
-
   tabs: {
     flexDirection: "row",
     justifyContent: "center",
     marginVertical: 20,
   },
-
   tab: {
     width: 100,
     height: 30,
-
     justifyContent: "center",
     alignItems: "center",
   },
   tabText: {
     fontSize: 16,
   },
-
   activeTab: {
     backgroundColor: colors.primaryColor,
     borderRadius: 100,
@@ -201,21 +167,19 @@ const styles = StyleSheet.create({
   },
 
   // tasks
-  tasks: {
+  tasksList: {
     margin: 15,
     gap: 10,
   },
-
-  task: {
+  taskCard: {
     borderWidth: 1,
     borderColor: colors.taskBorder,
     borderRadius: 8,
     overflow: "hidden",
     height: 100,
-
     flexDirection: "row",
   },
-  taskStatusLine: {
+  statusLine: {
     width: 10,
     height: "100%",
     borderRadius: 10,
@@ -225,19 +189,16 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "bold",
     marginTop: 10,
-
     maxWidth: 300,
   },
-
-  taskStatusTextContainer: {
+  statusBadge: {
     alignSelf: "flex-start",
     borderRadius: 100,
-
     marginTop: 10,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  taskStatusText: {
+  statusText: {
     textAlign: "center",
     textAlignVertical: "center",
   },

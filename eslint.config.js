@@ -8,4 +8,14 @@ module.exports = defineConfig([
   {
     ignores: ["node_modules/**", ".expo/**", "dist/**", "build/**"],
   },
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    settings: {
+      "import/resolver": {
+        typescript: {
+          project: ["./tsconfig.json"],
+        },
+      },
+    },
+  },
 ]);

@@ -3,11 +3,11 @@
     "target": "esnext",
     "module": "esnext",
     "moduleResolution": "bundler",
+    "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*", "src/*"]
     },
+    "ignoreDeprecations": "6.0",
     "allowJs": true,
     "checkJs": true,
     "skipLibCheck": true,
@@ -16,13 +16,6 @@
     "jsx": "react-jsx",
     "strict": true
   },
-  "include": [
-    "src",
-    "theme"
-  ],
-  "exclude": [
-    "node_modules",
-    ".expo"
-  ],
-  "extends": "expo/tsconfig.base"
+  "include": ["src", "theme"],
+  "exclude": ["node_modules", ".expo"]
 }

@@ -1,6 +1,6 @@
 import { StyleSheet, View, Text } from "react-native";
 import { Link } from "expo-router";
-import { colors } from "../../../theme/colors";
+import { colors } from "@/theme/colors";
 
 export default function Home() {
   const data = [
@@ -27,21 +27,24 @@ export default function Home() {
       label: "В процесі",
       color: colors.inWorkStatusColor,
       bgColor: colors.inWorkStatusColorBgText,
+      bgTaskColor: colors.inWorkTaskBgColor,
     },
     notStarted: {
       label: "Не розпочато",
       color: colors.notStartedStatusColor,
       bgColor: colors.notStartedStatusColorBgText,
+      bgTaskColor: colors.notStartedTaskBgColor,
     },
     complited: {
       label: "Виконано",
       color: colors.completedStatusColor,
       bgColor: colors.completedStatusColorBgText,
+      bgTaskColor: colors.completedTaskBgColor,
     },
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.root}>
       <View style={styles.header}>
         <Text style={[styles.titlePage, styles._whiteText]}>
           Родина коваленків
@@ -73,7 +76,13 @@ export default function Home() {
             const isCompleted = task.status === "complited";
 
             return (
-              <View key={task.id ?? index} style={styles.task}>
+              <View
+                key={task.id ?? index}
+                style={[
+                  styles.task,
+                  { backgroundColor: statusInfo.bgTaskColor },
+                ]}
+              >
                 <View
                   style={[
                     styles.taskStatusLine,
@@ -83,7 +92,16 @@ export default function Home() {
 
                 <View style={{ flexDirection: "column" }}>
                   <Link
-                    href="/detail"
+                    href={{
+                      pathname: "/tasks/detail",
+                      params: {
+                        id: task.id ?? index,
+                        title: task.title,
+                        status: task.status,
+
+                        STATUS_CONFIG: JSON.stringify(STATUS_CONFIG),
+                      },
+                    }}
                     style={[
                       styles.taskTitle,
                       isCompleted && styles._completedText,
@@ -129,8 +147,9 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
   },
 
-  container: {
+  root: {
     flex: 1,
+    backgroundColor: colors.bgColor,
   },
 
   // ========= Header ========

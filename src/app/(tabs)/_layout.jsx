@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import MaterialIcons from "@react-native-vector-icons/material-icons";
-import { colors } from "../../../theme/colors";
+import { colors } from "@/theme/colors";
 
 export default function TabsLayout() {
   return (

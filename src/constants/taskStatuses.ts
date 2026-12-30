@@ -1,4 +1,4 @@
-import { colors } from "@/theme/colors";
+import { colors } from "@/../theme/colors";
 
 export const TASK_STATUSES = {
   inProgress: {

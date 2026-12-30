@@ -1,11 +1,11 @@
-import { StyleSheet, View, Text } from "react-native";
-import { Link } from "expo-router";
-import { colors } from "@/theme/colors";
+import { StyleSheet, View, Text, Pressable } from "react-native";
+import { router } from "expo-router";
+import { colors } from "@/../theme/colors";
 import {
-  TASK_STATUSES,
   STATUS_IN_PROGRESS,
   STATUS_NOT_STARTED,
   STATUS_COMPLETED,
+  TASK_STATUSES,
 } from "@/constants/taskStatuses";
 
 export default function Home() {
@@ -60,42 +60,15 @@ export default function Home() {
 
         <View style={styles.tasksList}>
           {tasks.map((task) => {
-            /** @type {any} */
             const statuses = TASK_STATUSES;
             const statusInfo =
+              // @ts-ignore
               statuses[task.status] ?? TASK_STATUSES[STATUS_NOT_STARTED];
+
             const isCompleted = task.status === STATUS_COMPLETED;
 
             return (
-              <View key={task.id} style={styles.taskCard}>
-                <View
-                  style={[styles.statusLine, { backgroundColor: statusInfo.color }]}
-                />
-
-                <View style={{ flexDirection: "column" }}>
-                  <Link
-                    href={{
-                      pathname: "/tasks/[id]",
-                      params: {
-                        id: task.id,
-                        title: task.title,
-                        status: task.status,
-                      },
-                    }}
-                    style={[styles.taskTitle, isCompleted && styles.completedText]}
-                  >
-                    {task.title}
-                  </Link>
-
-                  <View
-                    style={[styles.statusBadge, { backgroundColor: statusInfo.bgColor }]}
-                  >
-                    <Text style={[styles.statusText, { color: statusInfo.color }]}>
-                      {statusInfo.label}
-                    </Text>
-                  </View>
-                </View>
-              </View>
+              
             );
           })}
         </View>
@@ -171,35 +144,5 @@ const styles = StyleSheet.create({
     margin: 15,
     gap: 10,
   },
-  taskCard: {
-    borderWidth: 1,
-    borderColor: colors.taskBorder,
-    borderRadius: 8,
-    overflow: "hidden",
-    height: 100,
-    flexDirection: "row",
-  },
-  statusLine: {
-    width: 10,
-    height: "100%",
-    borderRadius: 10,
-    marginRight: 16,
-  },
-  taskTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginTop: 10,
-    maxWidth: 300,
-  },
-  statusBadge: {
-    alignSelf: "flex-start",
-    borderRadius: 100,
-    marginTop: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-  statusText: {
-    textAlign: "center",
-    textAlignVertical: "center",
-  },
+  
 });

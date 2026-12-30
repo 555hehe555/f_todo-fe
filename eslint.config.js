@@ -13,7 +13,7 @@ module.exports = defineConfig([
     settings: {
       "import/resolver": {
         alias: {
-          map: [["@", "./"]],
+          map: [["@", "./src"]],
           extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
         },
         typescript: {

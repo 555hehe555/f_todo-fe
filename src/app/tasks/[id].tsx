@@ -2,7 +2,8 @@ import MaterialIcons from "@react-native-vector-icons/material-icons";
 
 import { StyleSheet, View, Text } from "react-native";
 import { Link, useLocalSearchParams } from "expo-router";
-import { colors } from "@/theme/colors";
+
+import { colors } from "@/../theme/colors";
 import {
   TASK_STATUSES,
   STATUS_NOT_STARTED,
@@ -12,9 +13,9 @@ import {
 export default function TaskDetail() {
   const { id, title, status } = useLocalSearchParams();
 
-  /** @type {any} */
   const statuses = TASK_STATUSES;
   const statusInfo =
+    // @ts-ignore
     statuses[String(status)] ?? TASK_STATUSES[STATUS_NOT_STARTED];
   const isCompleted = status === STATUS_COMPLETED;
 
@@ -51,7 +52,10 @@ export default function TaskDetail() {
             </Link>
 
             <View
-              style={[styles.statusBadge, { backgroundColor: statusInfo.bgColor }]}
+              style={[
+                styles.statusBadge,
+                { backgroundColor: statusInfo.bgColor },
+              ]}
             >
               <Text style={[styles.statusText, { color: statusInfo.color }]}>
                 {statusInfo.label}

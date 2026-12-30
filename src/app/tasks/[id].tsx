@@ -3,7 +3,7 @@ import MaterialIcons from "@react-native-vector-icons/material-icons";
 import { StyleSheet, View, Text } from "react-native";
 import { Link, useLocalSearchParams } from "expo-router";
 
-import { colors } from "@/../theme/colors";
+import { colors } from "@/../../theme/colors";
 import {
   TASK_STATUSES,
   STATUS_NOT_STARTED,

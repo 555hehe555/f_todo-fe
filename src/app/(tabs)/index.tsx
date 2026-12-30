@@ -1,32 +1,31 @@
-import { StyleSheet, View, Text, Pressable } from "react-native";
-import { router } from "expo-router";
+import { StyleSheet, View, Text } from "react-native";
 import { colors } from "@/../theme/colors";
 import {
   STATUS_IN_PROGRESS,
   STATUS_NOT_STARTED,
   STATUS_COMPLETED,
-  TASK_STATUSES,
 } from "@/constants/taskStatuses";
+import { TaskCard } from "@/components/TaskCard";
 
 export default function Home() {
   const tasks = [
     {
-      id: "1",
+      id: 1,
       status: STATUS_IN_PROGRESS,
       title: "Винести сміття",
     },
     {
-      id: "2",
+      id: 2,
       status: STATUS_NOT_STARTED,
       title: "Купити продукти",
     },
     {
-      id: "3",
+      id: 3,
       status: STATUS_COMPLETED,
       title: "Прибрати кімнату",
     },
     {
-      id: "4",
+      id: 4,
       status: STATUS_NOT_STARTED,
       title: "Полити квіти",
     },
@@ -60,16 +59,7 @@ export default function Home() {
 
         <View style={styles.tasksList}>
           {tasks.map((task) => {
-            const statuses = TASK_STATUSES;
-            const statusInfo =
-              // @ts-ignore
-              statuses[task.status] ?? TASK_STATUSES[STATUS_NOT_STARTED];
-
-            const isCompleted = task.status === STATUS_COMPLETED;
-
-            return (
-              
-            );
+            return <TaskCard task={task} key={task.id} />;
           })}
         </View>
       </View>
@@ -144,5 +134,4 @@ const styles = StyleSheet.create({
     margin: 15,
     gap: 10,
   },
-  
 });

@@ -3,25 +3,38 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@react-native-vector-icons/ionicons": "^14.0.2",
+    "@react-native-vector-icons/material-icons": "^14.0.2",
+    "babel-plugin-module-resolver": "^5.0.3",
     "expo": "~58.1.4",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.1.1",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0"
   },
   "scripts": {
     "start": "expo start",
+    "start:clear": "expo start --clear",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "private": true,
   "devDependencies": {
-    "eslint": "^9.0.0",
-    "eslint-config-expo": "~58.0.4"
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-alias": "^1.1.2",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import": "^2.32.0",
+    "prettier": "^3.10.3"
   }
 }

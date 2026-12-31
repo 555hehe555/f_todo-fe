@@ -1,6 +1,19 @@
-import { colors } from "@/theme/colors";
+import { colors } from "@/../theme/colors";
 
-export const TASK_STATUSES = {
+export interface TaskStatus {
+  label: string;
+  color: string;
+  bgColor: string;
+  taskBgColor: string;
+}
+
+export interface TaskStatuses {
+  inProgress: TaskStatus;
+  notStarted: TaskStatus;
+  completed: TaskStatus;
+}
+
+export const TASK_STATUSES: TaskStatuses = {
   inProgress: {
     label: "В процесі",
     color: colors.inWorkStatusColor,

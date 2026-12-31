@@ -1,5 +1,6 @@
 import { StyleSheet, View, Text, FlatList } from "react-native";
 import { colors } from "@/theme/colors";
+import { spacing, fontSize } from "@/theme/tokens";
 import { TaskCard } from "@/components/TaskCard";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { tasks } from "@/constants/taskPlaceholder";
@@ -55,25 +56,25 @@ const styles = StyleSheet.create({
   // ========= Header ========
   header: {
     width: "100%",
-    padding: 15,
+    padding: spacing.md,
     backgroundColor: colors.primaryColor,
   },
   pageTitle: {
-    fontSize: 24,
-    paddingBottom: 10,
+    fontSize: fontSize.xl,
+    paddingBottom: spacing.smd,
     fontWeight: "bold",
   },
   stats: {
     flexDirection: "row",
-    color: "white",
-    gap: 8,
+    color: colors.secondaryText,
+    gap: spacing.sm,
   },
 
   // ====== Main ======
   // tasks
   tasksList: {
-    margin: 15,
-    gap: 10,
+    margin: spacing.md,
+    gap: spacing.smd,
   },
 
   emptyTasksList: {
@@ -85,6 +86,6 @@ const styles = StyleSheet.create({
   },
 
   emptyTasksListText: {
-    fontSize: 20,
+    fontSize: fontSize.lg,
   },
 });

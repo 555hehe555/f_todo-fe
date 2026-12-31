@@ -1,4 +1,4 @@
-import { colors } from "@/../theme/colors";
+import { colors } from "@/theme/colors";
 import {
   TASK_STATUSES,
   STATUS_COMPLETED,
@@ -9,18 +9,25 @@ import { router } from "expo-router";
 import { Pressable, View, StyleSheet, Text } from "react-native";
 
 export function TaskCard({ task }: { task: Task }) {
-  const statuses = TASK_STATUSES;
   const statusInfo =
-    // @ts-ignore
-    statuses[task.status] ?? TASK_STATUSES[STATUS_NOT_STARTED];
-  const isCompleted = task.status === STATUS_COMPLETED;
+    TASK_STATUSES[task.statusName] ?? TASK_STATUSES[STATUS_NOT_STARTED];
+  const isCompleted = task.statusName === STATUS_COMPLETED;
 
   return (
     <Pressable
       key={task.id}
-      style={styles.taskCard}
+      style={[styles.taskCard, { backgroundColor: statusInfo.bgColor }]}
 
-      onPress={() => router.push(`tasks/${task.id}`)}
+      onPress={() =>
+        router.push({
+          pathname: "/tasks/[id]",
+          params: {
+            id: task.id,
+            title: task.title,
+            status: task.statusName,
+          },
+        })
+      }
     >
       <View
         style={[styles.statusLine, { backgroundColor: statusInfo.color }]}

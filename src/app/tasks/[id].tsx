@@ -1,30 +1,35 @@
 import MaterialIcons from "@react-native-vector-icons/material-icons";
 
-import { StyleSheet, View, Text } from "react-native";
-import { Link, useLocalSearchParams } from "expo-router";
+import { StyleSheet, View, Text, Pressable } from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
 
-import { colors } from "@/../../theme/colors";
+import { colors } from "@/theme/colors";
 import {
   TASK_STATUSES,
   STATUS_NOT_STARTED,
   STATUS_COMPLETED,
 } from "@/constants/taskStatuses";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TaskDetail() {
-  const { id, title, status } = useLocalSearchParams();
+  const { id, title, status } = useLocalSearchParams<{
+    id: string;
+    title: string;
+    status: string;
+  }>();
 
-  const statuses = TASK_STATUSES;
   const statusInfo =
-    // @ts-ignore
-    statuses[String(status)] ?? TASK_STATUSES[STATUS_NOT_STARTED];
+    TASK_STATUSES[status as keyof typeof TASK_STATUSES] ??
+    TASK_STATUSES[STATUS_NOT_STARTED];
+
   const isCompleted = status === STATUS_COMPLETED;
 
   return (
-    <View style={styles.root}>
+    <SafeAreaView style={styles.root}>
       <View style={styles.header}>
-        <Link href="/">
+        <Pressable onPress={() => router.back()}>
           <MaterialIcons name="arrow-back" color="#ffffff" size={24} />
-        </Link>
+        </Pressable>
       </View>
 
       <View style={styles.taskContainer}>
@@ -37,19 +42,11 @@ export default function TaskDetail() {
           />
 
           <View style={{ flexDirection: "column" }}>
-            <Link
-              href={{
-                pathname: "/tasks/[id]",
-                params: {
-                  id: id,
-                  title: title,
-                  status: status,
-                },
-              }}
+            <Text
               style={[styles.taskTitle, isCompleted && styles.completedText]}
             >
               {title}
-            </Link>
+            </Text>
 
             <View
               style={[
@@ -64,7 +61,7 @@ export default function TaskDetail() {
           </View>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -77,7 +74,6 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primaryColor,
     padding: 10,
-    paddingTop: 20,
   },
 
   taskContainer: { alignItems: "center" },

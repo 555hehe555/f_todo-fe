@@ -1,38 +1,13 @@
-import { StyleSheet, View, Text } from "react-native";
-import { colors } from "@/../theme/colors";
-import {
-  STATUS_IN_PROGRESS,
-  STATUS_NOT_STARTED,
-  STATUS_COMPLETED,
-} from "@/constants/taskStatuses";
+import { StyleSheet, View, Text, FlatList } from "react-native";
+import { colors } from "@/theme/colors";
 import { TaskCard } from "@/components/TaskCard";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { tasks } from "@/constants/taskPlaceholder";
+import { TaskFilterTab } from "@/components/TaskFilterTab";
 
 export default function Home() {
-  const tasks = [
-    {
-      id: 1,
-      status: STATUS_IN_PROGRESS,
-      title: "Винести сміття",
-    },
-    {
-      id: 2,
-      status: STATUS_NOT_STARTED,
-      title: "Купити продукти",
-    },
-    {
-      id: 3,
-      status: STATUS_COMPLETED,
-      title: "Прибрати кімнату",
-    },
-    {
-      id: 4,
-      status: STATUS_NOT_STARTED,
-      title: "Полити квіти",
-    },
-  ];
-
   return (
-    <View style={styles.root}>
+    <SafeAreaView style={styles.root}>
       <View style={styles.header}>
         <Text style={[styles.pageTitle, styles.textWhite]}>
           Родина коваленків
@@ -45,25 +20,22 @@ export default function Home() {
       </View>
 
       <View style={styles.main}>
-        <View style={styles.tabs}>
-          <View style={[styles.tab, styles.activeTab]}>
-            <Text style={[styles.tabText, styles.activeTabText]}>Всі</Text>
-          </View>
-          <View style={styles.tab}>
-            <Text style={styles.tabText}>Мої</Text>
-          </View>
-          <View style={styles.tab}>
-            <Text style={styles.tabText}>Зроблені</Text>
-          </View>
-        </View>
+        <TaskFilterTab />
 
-        <View style={styles.tasksList}>
-          {tasks.map((task) => {
-            return <TaskCard task={task} key={task.id} />;
-          })}
-        </View>
+        <FlatList
+          data={tasks}
+          keyExtractor={(task) => String(task.id)}
+          renderItem={({ item }) => <TaskCard task={item} />}
+          contentContainerStyle={styles.tasksList}
+
+          ListEmptyComponent={
+            <View style={styles.emptyTasksList}>
+              <Text style={styles.emptyTasksListText}>Нічого нема</Text>
+            </View>
+          }
+        />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -71,16 +43,8 @@ const styles = StyleSheet.create({
   textWhite: {
     color: colors.secondaryText,
   },
-  textMuted: {
-    color: colors.textMuted,
-  },
-
   main: {
     flex: 1,
-  },
-  completedText: {
-    textDecorationLine: "line-through",
-    color: colors.textMuted,
   },
 
   root: {
@@ -106,32 +70,21 @@ const styles = StyleSheet.create({
   },
 
   // ====== Main ======
-  // tabs
-  tabs: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginVertical: 20,
-  },
-  tab: {
-    width: 100,
-    height: 30,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  tabText: {
-    fontSize: 16,
-  },
-  activeTab: {
-    backgroundColor: colors.primaryColor,
-    borderRadius: 100,
-  },
-  activeTabText: {
-    color: colors.secondaryText,
-  },
-
   // tasks
   tasksList: {
     margin: 15,
     gap: 10,
+  },
+
+  emptyTasksList: {
+    width: "100%",
+    flex: 1,
+    marginTop: 100,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  emptyTasksListText: {
+    fontSize: 20,
   },
 });

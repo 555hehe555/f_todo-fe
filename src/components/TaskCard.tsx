@@ -1,4 +1,5 @@
 import { colors } from "@/theme/colors";
+import { spacing, borderRadius, borderWidth, fontSize } from "@/theme/tokens";
 import {
   TASK_STATUSES,
   STATUS_COMPLETED,
@@ -67,31 +68,31 @@ const styles = StyleSheet.create({
   },
 
   taskCard: {
-    borderWidth: 1,
+    borderWidth: borderWidth.hairline,
     borderColor: colors.taskBorder,
-    borderRadius: 8,
+    borderRadius: borderRadius.sm,
     overflow: "hidden",
     height: 100,
     flexDirection: "row",
   },
   statusLine: {
-    width: 10,
+    width: spacing.smd,
     height: "100%",
-    borderRadius: 10,
-    marginRight: 16,
+    borderRadius: borderRadius.md,
+    marginRight: spacing.l,
   },
   taskTitle: {
-    fontSize: 20,
+    fontSize: fontSize.lg,
     fontWeight: "bold",
-    marginTop: 10,
+    marginTop: spacing.smd,
     maxWidth: 300,
   },
   statusBadge: {
     alignSelf: "flex-start",
-    borderRadius: 100,
-    marginTop: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    borderRadius: borderRadius.full,
+    marginTop: spacing.smd,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xxs,
   },
   statusText: {
     textAlign: "center",

@@ -1,4 +1,5 @@
 import { colors } from "@/theme/colors";
+import { spacing, borderRadius, fontSize } from "@/theme/tokens";
 import { View, Text, StyleSheet } from "react-native";
 
 export function TaskFilterTab() {
@@ -21,20 +22,20 @@ const styles = StyleSheet.create({
   tabs: {
     flexDirection: "row",
     justifyContent: "center",
-    marginVertical: 20,
+    marginVertical: spacing.lg,
   },
   tab: {
     width: 100,
-    height: 30,
+    height: spacing.xl,
     justifyContent: "center",
     alignItems: "center",
   },
   tabText: {
-    fontSize: 16,
+    fontSize: fontSize.md,
   },
   activeTab: {
     backgroundColor: colors.primaryColor,
-    borderRadius: 100,
+    borderRadius: borderRadius.full,
   },
   activeTabText: {
     color: colors.secondaryText,
